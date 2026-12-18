@@ -1,0 +1,16 @@
+[package]
+name = "porkiedev-frontend-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# zstd is left out because it needs a C compiler; brotli and gzip are pure Rust,
+# which lets the binary build fully static (see README).
+actix-web = { version = "4", default-features = false, features = ["macros", "compress-brotli", "compress-gzip"] }
+actix-files = "0.7"
+env_logger = "0.11"
+log = "0.4"
+
+[profile.release]
+lto = true
+strip = true
